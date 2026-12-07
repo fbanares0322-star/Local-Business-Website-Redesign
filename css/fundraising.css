@@ -17,7 +17,9 @@
 .hero-copy > p:not(.eyebrow):not(.hero-subtitle) { max-width: 500px; margin-bottom: 30px; color: var(--ink-soft); font-size: 1.05rem; }
 .hero-copy .button { min-height: 54px; padding-inline: 26px; font-size: .95rem; }
 .hero-photo-wrap { position: relative; }
-.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 10px 90px 10px 10px; background: #e9e1d2; }
+/* style.css also has a .hero-photo rule for the homepage background (absolute, with its own image).
+   ".hero-photo-wrap .hero-photo" is more specific, so this page's photo stays a normal image. */
+.hero-photo-wrap .hero-photo { position: relative; inset: auto; transform: none; display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 10px 90px 10px 10px; background: #e9e1d2; }
 .hero-photo-caption { position: absolute; left: -24px; bottom: 36px; max-width: 190px; padding: 14px 18px; border-radius: 8px; color: var(--ink); background: var(--yellow); font: 800 .95rem/1.25 var(--display); transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(32,35,31,.14); }
 
 /* ---------- 2. How it works ---------- */
@@ -75,7 +77,7 @@
 @media (max-width: 800px) {
   .hero { padding: 44px 0 70px; }
   .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-  .hero-photo { aspect-ratio: 4 / 3; border-radius: 8px 60px 8px 8px; }
+  .hero-photo-wrap .hero-photo { aspect-ratio: 4 / 3; border-radius: 8px 60px 8px 8px; }
   .hero-photo-caption { left: auto; right: 14px; bottom: -22px; }
   .requirements { grid-template-columns: 1fr; gap: 26px; }
 }
