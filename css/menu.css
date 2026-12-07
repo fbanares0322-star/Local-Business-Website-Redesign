@@ -1,0 +1,44 @@
+/* Menu page (menu.html) only. Loaded after css/style.css, which provides the
+   colors, fonts, hero, notice, search box and filter buttons. */
+
+/* ---------- One subsection: title, then a list of dishes ---------- */
+.menu-group { margin-bottom: 44px; }
+.menu-group[hidden], .menu-item[hidden] { display: none; }
+.menu-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.menu-group-head h2 { margin: 0; font-size: 1.75rem; }
+.menu-group-note { margin: 0; color: var(--orange-dark); font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+.menu-list { margin: 0; padding: 0; list-style: none; }
+
+/* One dish:  Name ............ $9.35  (dotted line fills the gap) */
+.menu-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; padding: 9px 0; border-bottom: 1px solid #efe9de; }
+.menu-item-name { display: flex; align-items: baseline; font-weight: 600; }
+.menu-item-name::after { content: ""; flex: 1; min-width: 16px; margin-left: 10px; border-bottom: 2px dotted #cfc7b8; transform: translateY(-4px); }
+.menu-item-price { color: var(--orange-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+.menu-item-desc { grid-column: 1 / -1; margin: 3px 0 0; color: #6b6f67; font-size: .84rem; line-height: 1.5; }
+
+/* ---------- Main menu: two columns on wide screens ---------- */
+.menu-board { columns: 2; column-gap: 56px; }
+.menu-board .menu-group { break-inside: avoid; }
+
+/* ---------- SDSU Specials: a green band of cards ---------- */
+.menu-group-featured { margin-bottom: 56px; padding: 28px; border-radius: 10px; color: white; background: var(--green); }
+.menu-group-featured .menu-group-head { border-bottom-color: rgba(255,255,255,.3); }
+.menu-group-featured .menu-group-head h2 { color: white; }
+.menu-group-featured .menu-group-note { color: var(--yellow); }
+.menu-group-featured .menu-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.menu-group-featured .menu-item { align-content: start; padding: 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(255,255,255,.05); }
+.menu-group-featured .menu-item-name { font: 700 1.1rem var(--display); }
+.menu-group-featured .menu-item-name::after { display: none; }
+.menu-group-featured .menu-item-price { color: var(--yellow); font-size: 1.05rem; }
+.menu-group-featured .menu-item-desc { margin-top: 8px; color: rgba(255,255,255,.78); }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 900px) {
+  .menu-group-featured .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .menu-board { columns: 1; }
+  .menu-group-featured { padding: 22px 16px; }
+  .menu-group-featured .menu-list { grid-template-columns: 1fr; }
+  .menu-group-head h2 { font-size: 1.5rem; }
+}
