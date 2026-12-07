@@ -3,7 +3,7 @@
 **MIS 481 – Project 2**  
 This is an academic redesign concept. It is not the official website of Trujillo’s Taco Shop and is not affiliated with or endorsed by the business.
 
-**Existing business website:** [https://trujillosts.com/catering/](https://trujillosts.com/catering/)
+**Existing business website:** [https://trujillosts.com/catering/](https://trujillosts.com/)
 
 ## Project description
 
@@ -35,7 +35,7 @@ These are project observations of the linked website, not a claim that the busin
 2. [`index.html`](./index.html) — redesigned business homepage.
 3. [`menu.html`](./menu.html) — searchable sample menu and category filters.
 4. [`catering.html`](./catering.html) — proposed catering concepts, FAQ, and demo inquiry form.
-5. [`fundraising.html`](./fundraising.html) — proposed SDSU fundraiser, process, FAQ, and demo inquiry form.
+5. [`fundraising.html`](./fundraising.html) — proposed campus fundraiser information and application form.
 
 ## Technologies
 
@@ -50,7 +50,7 @@ These are project observations of the linked website, not a claim that the busin
 - Menu category filtering and live text search
 - Native FAQ disclosure accordions
 - Browser-side catering and fundraising form validation
-- Demo confirmation states; no network submission or data persistence
+- Forms do not submit or store data. The fundraising form explicitly reports that a valid request was not sent until a submission service is connected; it does not display a false success confirmation.
 - Responsive image cards and accessible focus states
 
 ### Main technology enhancement: interactive menu
@@ -94,9 +94,11 @@ This is a static site: there is no backend, database, build command, or environm
 
 Replace these placeholders with team names and completed work:
 
-- **[Team member 1]** — [pages/features completed]
-- **[Team member 2]** — [pages/features completed]
-- **[Team member 3]** — [pages/features completed]
+- **Foster** — home
+- **Will** — menu
+- **Franz** - catering
+- **Lizzie** — fundraising
+- **Isidro** - project overview
 
 ## Testing checklist
 
