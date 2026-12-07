@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Order Online & Catering page (catering.html) only.
+   Loaded after css/style.css, which already provides the colors, fonts,
+   nav bar, footer, buttons (.button), the hero (.page-hero), the search box
+   and filter buttons (.search-wrap, .filter-button) and form fields (.field).
+
+   Colors used here (all defined in style.css):
+     red       = var(--orange-dark)   buttons, prices, active filter
+     yellow    = var(--yellow)        highlights and the total
+     dark gray = var(--ink)           the cart panel and "Add" buttons
+   ========================================================================== */
+
+
+/* ---------- Demo notice under the hero ---------- */
+.order-notice { margin-bottom: 44px; }
+
+
+/* ---------- Step 1 layout: menu on the left, cart on the right ---------- */
+.order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
+.order-menu h2 { margin-bottom: 22px; }
+
+/* Filter buttons: red when active (the Menu page uses green) */
+.order-section .filter-button:hover,
+.order-section .filter-button.active { border-color: var(--orange-dark); color: white; background: var(--orange-dark); }
+.order-section .search-wrap input:focus { outline-color: var(--orange-dark); }
+
+
+/* ---------- Menu cards ---------- */
+.order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.order-card { display: flex; flex-direction: column; padding: 18px 18px 16px; border: 1px solid #ebe5da; border-radius: 8px; background: white; }
+.order-card-tag { margin: 0 0 6px; color: var(--orange-dark); font-size: .64rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.order-card h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -.02em; }
+.order-card-serves { align-self: flex-start; margin: 0 0 8px; padding: 2px 8px; border-radius: 4px; color: var(--ink); background: #fbe7a6; font-size: .72rem; font-weight: 700; }
+.order-card-text { flex: 1; margin: 0 0 14px; color: #6b6f67; font-size: .84rem; line-height: 1.5; }
+.order-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.order-card-price { margin: 0; font: 700 1.15rem var(--display); }
+.order-card-price span { color: #6b6f67; font: 500 .74rem var(--body); }
+.order-add { min-height: 42px; padding: 8px 16px; border: 0; border-radius: 6px; color: white; background: var(--ink); font-size: .84rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+.order-add:hover { background: var(--orange-dark); }
+.order-add span { margin-left: 4px; color: var(--yellow); }
+.order-section .empty-state h3 { margin: 8px 0; color: var(--ink); font-size: 1.6rem; }
+.order-reset { margin-top: 18px; }
+
+
+/* ---------- Totals (light version, used in the checkout summary) ---------- */
+.order-totals { margin: 14px 0 20px; }
+.order-totals div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: #555b53; font-size: .9rem; }
+.order-totals dt, .order-totals dd { margin: 0; }
+.order-totals .order-total-row { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font: 700 1.3rem var(--display); }
+.order-totals .order-total-row dd { color: var(--orange-dark); }
+
+
+/* ---------- Cart panel (dark gray) ---------- */
+.order-cart { position: sticky; top: 100px; padding: 24px; border-radius: 10px; color: white; background: var(--ink); }
+.order-cart :focus-visible { outline-color: var(--yellow); }
+.order-cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.16); }
+.order-cart-head h2 { margin: 0; font-size: 1.6rem; }
+.order-cart-head h2:focus { outline: none; }
+.order-cart-count { color: var(--yellow); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.order-cart-empty { margin: 18px 0 6px; color: rgba(255,255,255,.72); font-size: .88rem; }
+.order-cart-list { max-height: 46vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+
+/* One cart line:   name ........ line total
+                    [− 2 +] ........ Remove   */
+.cart-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.cart-line-name { margin: 0; font-size: .9rem; font-weight: 700; line-height: 1.3; }
+.cart-line-price { margin: 2px 0 0; color: rgba(255,255,255,.62); font-size: .74rem; }
+.cart-line-total { align-self: start; margin: 0; font-weight: 700; text-align: right; }
+.cart-qty { display: inline-flex; align-items: center; gap: 4px; }
+.cart-qty button { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; color: white; background: transparent; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.cart-qty button:hover:not(:disabled) { border-color: var(--yellow); color: var(--yellow); }
+.cart-qty button:disabled { opacity: .35; cursor: not-allowed; }
+.cart-qty span { min-width: 30px; text-align: center; font-weight: 700; }
+.cart-remove { justify-self: end; padding: 6px 0; border: 0; color: rgba(255,255,255,.7); background: none; font-size: .76rem; text-decoration: underline; cursor: pointer; }
+.cart-remove:hover { color: var(--yellow); }
+
+/* Totals inside the dark cart */
+.order-cart .order-totals div { color: rgba(255,255,255,.78); }
+.order-cart .order-totals .order-total-row { border-top-color: rgba(255,255,255,.16); color: white; }
+.order-cart .order-totals .order-total-row dd { color: var(--yellow); }
+.order-checkout-link { width: 100%; }
+
+
+/* ---------- Step 2: checkout ---------- */
+.checkout-section { background: var(--cream); }
+.checkout-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+.checkout-main h2 { margin-bottom: 24px; }
+.checkout-form { box-shadow: none; }
+/* 1rem text keeps iPhones from zooming in when a field is tapped */
+.checkout-form .field input, .checkout-form .field textarea { min-height: 48px; font-size: 1rem; }
+
+/* Pickup / catering toggle: the radio buttons are invisible and the boxes show the choice */
+.order-type { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; margin: 0 0 24px; padding: 0; border: 0; }
+.order-type legend { margin-bottom: 10px; padding: 0; font-size: .86rem; font-weight: 700; }
+.order-type-option { position: relative; display: block; cursor: pointer; }
+.order-type-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.order-type-option span { display: block; height: 100%; padding: 14px 16px; border: 2px solid var(--line); border-radius: 8px; background: #fffefa; transition: border-color .2s, background .2s; }
+.order-type-option strong { display: block; font: 700 1.05rem var(--display); }
+.order-type-option small { color: #6b6f67; font-size: .78rem; }
+.order-type-option:hover span { border-color: #d9b9a8; }
+.order-type-option input:checked + span { border-color: var(--orange-dark); background: #fff1ea; }
+.order-type-option input:checked + span strong::before { content: "✓ "; color: var(--orange-dark); }
+.order-type-option input:focus-visible + span { outline: 3px solid #197c69; outline-offset: 2px; }
+
+/* Event date + number of people (catering only) */
+.catering-fields { margin-bottom: 17px; padding: 16px 16px 1px; border-left: 3px solid var(--yellow); border-radius: 0 6px 6px 0; background: #fdf6e3; }
+.catering-fields-title { margin: 0 0 12px; font: 700 1rem var(--display); }
+
+/* Order summary beside the form */
+.checkout-summary { position: sticky; top: 100px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.checkout-summary h3 { margin: 0 0 4px; font-size: 1.4rem; }
+.checkout-summary-count { margin: 0; color: #6b6f67; font-size: .84rem; }
+
+/* Demo confirmation (replaces the form after a valid checkout) */
+.order-confirmation { padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-top: 4px solid var(--orange-dark); border-radius: 10px; background: white; }
+.order-confirmation[hidden] { display: none; }
+.order-confirmation:focus { outline: none; }
+.order-confirmation-mark { color: var(--orange-dark); font-size: 2rem; line-height: 1; }
+.order-confirmation h3 { margin: 12px 0 10px; font-size: 2rem; }
+.order-confirmation > p { color: #555b53; }
+.order-confirmation-details { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0; }
+.order-confirmation-details dt { color: var(--orange-dark); font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.order-confirmation-details dd { margin: 2px 0 0; font-weight: 700; }
+.order-confirmation-items { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.order-confirmation-items li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+
+
+/* ---------- Phone-only "View order" bar ---------- */
+.order-bar { display: none; }
+
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1050px) {
+  .order-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; }
+  .order-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  /* Stack the columns: menu, then cart; summary, then form */
+  .order-layout, .checkout-layout { grid-template-columns: 1fr; }
+  .order-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .order-cart, .checkout-summary { position: static; }
+  .order-cart-list { max-height: none; }
+  .checkout-summary { order: -1; }
+
+  .order-bar:not([hidden]) { position: fixed; z-index: 9; right: 12px; bottom: 12px; left: 12px; display: block; }
+  .order-bar a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 12px 18px; border-radius: 10px; color: white; background: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.25); text-decoration: none; font-weight: 700; }
+  .order-bar strong { color: var(--yellow); }
+  .order-page .site-footer { padding-bottom: 78px; } /* room so the bar never covers the footer */
+}
+@media (max-width: 560px) {
+  .order-grid, .order-type { grid-template-columns: 1fr; }
+  .checkout-form .form-row { grid-template-columns: 1fr; gap: 0; }
+}
