@@ -2,8 +2,6 @@
     const submitButton = document.querySelector("#submit-button");
     const formStatus = document.querySelector("#form-status");
     const dateInput = document.querySelector("#event-date");
-    const navigationButton = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector("#primary-navigation");
     let isSubmitting = false;
 
     function localDateAfterDays(days) {
@@ -105,23 +103,4 @@
       }
     });
 
-    navigationButton.addEventListener("click", () => {
-      const isExpanded = navigationButton.getAttribute("aria-expanded") === "true";
-      navigationButton.setAttribute("aria-expanded", String(!isExpanded));
-      navigation.classList.toggle("is-open", !isExpanded);
-    });
-
-    navigation.addEventListener("click", (event) => {
-      if (event.target instanceof HTMLAnchorElement) {
-        navigationButton.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && navigation.classList.contains("is-open")) {
-        navigationButton.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-        navigationButton.focus();
-      }
-    });
+    // The mobile menu is handled by js/main.js, like on every other page.
