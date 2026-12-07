@@ -16,7 +16,17 @@
 
 /* ---------- About and reasons ---------- */
 .about-copy > p:not(.eyebrow) + p { margin-top: -10px; }
-.reason-grid .text-link { margin-top: 4px; font-size: .82rem; }
+.visit-section { padding: 78px 0 84px; }
+.reason-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.reason-grid article { display: grid; grid-template-rows: auto auto 1fr auto; min-width: 0; }
+.reason-icon { display: inline-grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: var(--orange-dark); background: #fff0e9; }
+.reason-icon svg { width: 23px; height: 23px; }
+.reason-grid h3 { margin: 15px 0 9px; }
+.reason-grid p { max-width: none; margin-bottom: 18px; color: var(--ink-soft); }
+.reason-grid .text-link { justify-self: start; margin-top: auto; padding: 7px 11px; border: 1px solid rgba(201,77,37,.32); border-radius: 5px; color: var(--orange-dark); background: #fffaf6; font-size: .84rem; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.reason-grid .text-link:hover { transform: translateY(-2px); border-color: var(--orange-dark); color: white; background: var(--orange-dark); }
+.reason-grid .text-link:hover span { color: white; }
+.reason-grid .text-link:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
 /* ---------- SDSU band: three specials ---------- */
 .student-cta-inner > div:first-child > p:not(.eyebrow) + p,
@@ -34,13 +44,41 @@
 .contact-link { display: inline-block; margin-top: 8px; font-size: .8rem; font-weight: 700; }
 .contact-link span { color: var(--orange-dark); }
 
+/* ---------- Food gallery ---------- */
+.gallery-section { padding: 78px 0 84px; }
+.gallery-grid { height: 310px; gap: 16px; }
+.gallery-tile { position: relative; overflow: hidden; isolation: isolate; background: none; }
+.gallery-tile::before { position: absolute; inset: 0; z-index: -1; content: ""; background-position: center; background-size: cover; transition: transform .35s ease; }
+.gallery-tile:hover::before { transform: scale(1.045); }
+.gallery-one::before { background-image: url("https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=1100&q=85"); }
+.gallery-two::before { background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"); }
+.gallery-three::before { background-image: url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85"); }
+
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 900px) {
   .home-facts-list { grid-template-columns: repeat(2, 1fr); }
   .home-facts-list li:nth-child(3) { padding-left: 0; border-left: 0; }
   .home-facts-list li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); }
+  .reason-grid { gap: 20px; }
+  .gallery-grid { height: 270px; gap: 12px; }
+}
+@media (max-width: 850px) and (min-width: 701px) {
+  .reason-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reason-grid article:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
 }
 @media (max-width: 700px) {
   .home-facts-list li { padding: 20px 14px; }
   .home-facts-list strong { font-size: 1.6rem; }
+  .visit-section { padding: 62px 0 68px; }
+  .reason-grid { grid-template-columns: 1fr; gap: 16px; }
+  .reason-grid article:last-child { grid-column: auto; justify-self: stretch; width: auto; }
+  .gallery-section { padding: 62px 0 68px; }
+  .gallery-grid { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 190px 150px; }
+  .gallery-one { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reason-grid .text-link,
+  .gallery-tile::before { transition: none; }
+  .reason-grid .text-link:hover { transform: none; }
+  .gallery-tile:hover::before { transform: none; }
 }
