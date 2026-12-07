@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trujillo’s Taco Shop SDSU menu with prices: SDSU specials, breakfast burritos, burritos, tacos, tortas, plates, combinations and more, searchable by category. An academic redesign concept.">
+  <title>Menu | Trujillo’s Taco Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- style.css = the whole site's shared styles; menu.css = styles for this page only -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="Trujillo's Taco Shop home"><span class="brand-mark" aria-hidden="true">T<span>+</span></span><span class="brand-name">TRUJILLO’S <small>TACO SHOP · CONCEPT</small></span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="menu.html" aria-current="page">Menu</a><a href="catering.html">Catering</a><a href="fundraising.html">Fundraising</a><a class="nav-project" href="project-overview.html">Project overview</a></nav></div></header>
+  <main id="main">
+    <section class="page-hero menu-hero"><div class="container"><p class="eyebrow eyebrow-light">THE GOOD STUFF</p><h1>A menu for <em>every mood.</em></h1><p>Trujillo’s full SDSU menu with prices. Search a craving or pick a category to narrow it down.</p></div></section>
+    <section class="section menu-section">
+      <div class="container">
+        <div class="notice notice-warm menu-notice"><strong>From Trujillo’s 2025 SDSU menu board.</strong> Prices may have changed since it was posted, so check with the shop before you order. This is a class project, not Trujillo’s official menu.</div>
+
+        <div class="menu-controls">
+          <label class="search-wrap"><span class="sr-only">Search menu items</span><span aria-hidden="true" class="search-icon">⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." autocomplete="off"></label>
+          <!-- Each button's data-category matches the data-category on one or more menu sections below -->
+          <div class="filter-list" role="group" aria-label="Filter menu by category">
+            <button class="filter-button active" type="button" data-category="all" aria-pressed="true">All items</button>
+            <button class="filter-button" type="button" data-category="specials" aria-pressed="false">SDSU Specials</button>
+            <button class="filter-button" type="button" data-category="breakfast" aria-pressed="false">Breakfast</button>
+            <button class="filter-button" type="button" data-category="burritos" aria-pressed="false">Burritos</button>
+            <button class="filter-button" type="button" data-category="tacos" aria-pressed="false">Tacos</button>
+            <button class="filter-button" type="button" data-category="tortas" aria-pressed="false">Tortas</button>
+            <button class="filter-button" type="button" data-category="plates" aria-pressed="false">Plates</button>
+            <button class="filter-button" type="button" data-category="combos" aria-pressed="false">Combos</button>
+            <button class="filter-button" type="button" data-category="enchiladas-tostadas" aria-pressed="false">Enchiladas &amp; Tostadas</button>
+            <button class="filter-button" type="button" data-category="a-la-carte" aria-pressed="false">A La Carte</button>
+            <button class="filter-button" type="button" data-category="nachos-fries" aria-pressed="false">Nachos &amp; Fries</button>
+            <button class="filter-button" type="button" data-category="drinks" aria-pressed="false">Drinks</button>
+          </div>
+        </div>
+        <p id="menu-results" class="results-count" aria-live="polite"></p>
+
+        <!-- ===== SDSU SPECIALS (from the student-organization specials board) ===== -->
+        <section class="menu-group menu-group-featured" data-category="specials" aria-labelledby="group-specials">
+          <div class="menu-group-head"><h2 id="group-specials">SDSU Specials</h2><p class="menu-group-note">Every special comes with a drink · prices plus tax</p></div>
+          <ul class="menu-list">
+            <li class="menu-item"><span class="menu-item-name">Alpha Special</span><span class="menu-item-price">$17.60</span><p class="menu-item-desc">Carne asada fries with guacamole, sour cream, cheese, salsa and a 16 oz drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">Wazood Loaded Nachos</span><span class="menu-item-price">$17.85</span><p class="menu-item-desc">Carne asada, pollo asado, guacamole, pico de gallo, sour cream, cheese, rice and beans. Comes with a 16 oz fountain drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">Wolfpack Burrito (ΓΦΕ)</span><span class="menu-item-price">$15.90</span><p class="menu-item-desc">Carne asada, pollo asado, guacamole, fries, cheese, sour cream, rice and beans, with a 16 oz drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">NAK Burrito</span><span class="menu-item-price">$15.60</span><p class="menu-item-desc">Your choice of carne asada or pollo asado, beans, cheese, guacamole, salsa and french fries, with a 16 oz fountain drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">Sigma Chi Crunch Wrap</span><span class="menu-item-price">$15.85</span><p class="menu-item-desc">A crunchy tostada wrapped in a flour tortilla, stuffed with carne asada, guacamole, sour cream, cheese, fries and salsa. Includes a 16 oz fountain drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">Phi Psi Special</span><span class="menu-item-price">$15.60</span><p class="menu-item-desc">Your choice of carne asada or pollo asado with guacamole, sour cream, cheese, salsa, french fries and a 16 oz drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">The Pike Burrito</span><span class="menu-item-price">$16.35</span><p class="menu-item-desc">Wrapped in a quesadilla: carne asada, bacon, cheese, fries, guacamole, sour cream and salsa. Includes a 16 oz drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">The Sigma Pi Burrito</span><span class="menu-item-price">$15.85</span><p class="menu-item-desc">A cheese quesadilla with your choice of carne asada or pollo asado, guacamole, sour cream, french fries and salsa, all wrapped up in a burrito. Includes a 16 oz fountain drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">BG Fries (Campechana Fries)</span><span class="menu-item-price">$17.90</span><p class="menu-item-desc">French fries topped with carne asada, adobada (spicy pork), sour cream, cheese and guacamole, with a drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">Mechadilla</span><span class="menu-item-price">$15.85</span><p class="menu-item-desc">Cheese quesadilla with carne asada, french fries, guacamole and a 16 oz drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">The ZBT</span><span class="menu-item-price">$15.85</span><p class="menu-item-desc">A burrito with carne asada, nacho chips, sour cream, guacamole, salsa and bacon, all wrapped in a cheesy quesadilla, with a 16 oz fountain drink.</p></li>
+            <li class="menu-item"><span class="menu-item-name">Sigma Nu</span><span class="menu-item-price">$16.60</span><p class="menu-item-desc">Your choice of pollo asado or carne asada with guacamole, salsa, sour cream and french fries, all wrapped in a cheese quesadilla with a rolled taco in the center, served as a burrito. Includes a 16 oz fountain drink.</p></li>
+          </ul>
+        </section>
+
+        <!-- ===== MAIN MENU (from the SDSU menu board), shown in two columns ===== -->
+        <div class="menu-board">
+          <section class="menu-group" data-category="breakfast" aria-labelledby="group-breakfast">
+            <div class="menu-group-head"><h2 id="group-breakfast">Breakfast Burritos</h2><p class="menu-group-note">with eggs</p></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">1. Bacon, Fries &amp; Cheese</span><span class="menu-item-price">$11.55</span></li>
+              <li class="menu-item"><span class="menu-item-name">2. Ham, Fries &amp; Cheese</span><span class="menu-item-price">$11.55</span></li>
+              <li class="menu-item"><span class="menu-item-name">3. Bean, Fries &amp; Cheese</span><span class="menu-item-price">$11.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">4. Salsa, Fries &amp; Cheese</span><span class="menu-item-price">$11.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">5. Chorizo &amp; Fries</span><span class="menu-item-price">$11.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">6. Machaca</span><span class="menu-item-price">$11.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">7. Steak, Fries &amp; Cheese</span><span class="menu-item-price">$13.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">8. Bacon, Ham, Fries, Cheese &amp; Sour Cream</span><span class="menu-item-price">$13.10</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="burritos" aria-labelledby="group-burritos">
+            <div class="menu-group-head"><h2 id="group-burritos">Burritos</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Trujillo’s</span><span class="menu-item-price">$13.55</span></li>
+              <li class="menu-item"><span class="menu-item-name">Bean &amp; Cheese</span><span class="menu-item-price">$9.35</span></li>
+              <li class="menu-item"><span class="menu-item-name">Bean, Rice &amp; Cheese</span><span class="menu-item-price">$10.35</span></li>
+              <li class="menu-item"><span class="menu-item-name">Mixed</span><span class="menu-item-price">$11.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chicken</span><span class="menu-item-price">$10.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Beef</span><span class="menu-item-price">$11.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Vegetarian</span><span class="menu-item-price">$10.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Pollo Asado</span><span class="menu-item-price">$12.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carnitas</span><span class="menu-item-price">$12.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Fish</span><span class="menu-item-price">$12.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Shrimp</span><span class="menu-item-price">$12.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carne Asada</span><span class="menu-item-price">$12.65</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chile Relleno</span><span class="menu-item-price">$12.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chicken Fajita</span><span class="menu-item-price">$12.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">California</span><span class="menu-item-price">$13.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">Adobada</span><span class="menu-item-price">$12.00</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="tacos" aria-labelledby="group-tacos">
+            <div class="menu-group-head"><h2 id="group-tacos">Tacos</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">3 Flautas</span><span class="menu-item-price">$9.10</span></li>
+              <li class="menu-item"><span class="menu-item-name">5 Flautas</span><span class="menu-item-price">$12.45</span></li>
+              <li class="menu-item"><span class="menu-item-name">Shrimp</span><span class="menu-item-price">$7.10</span></li>
+              <li class="menu-item"><span class="menu-item-name">Beef</span><span class="menu-item-price">$6.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chicken</span><span class="menu-item-price">$6.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Vegetarian</span><span class="menu-item-price">$6.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Fish</span><span class="menu-item-price">$6.95</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carne Asada</span><span class="menu-item-price">$7.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">Pollo Asado</span><span class="menu-item-price">$7.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carnitas</span><span class="menu-item-price">$7.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">3 Rolled Tacos</span><span class="menu-item-price">$7.95</span></li>
+              <li class="menu-item"><span class="menu-item-name">5 Rolled Tacos</span><span class="menu-item-price">$12.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">TJ Taco (mini)</span><span class="menu-item-price">$12.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Adobada</span><span class="menu-item-price">$7.20</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="tortas" aria-labelledby="group-tortas">
+            <div class="menu-group-head"><h2 id="group-tortas">Tortas</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Carnitas</span><span class="menu-item-price">$12.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">Beef</span><span class="menu-item-price">$11.25</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chicken</span><span class="menu-item-price">$11.25</span></li>
+              <li class="menu-item"><span class="menu-item-name">Machaca</span><span class="menu-item-price">$11.45</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chorizo</span><span class="menu-item-price">$11.25</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carne Asada</span><span class="menu-item-price">$12.75</span></li>
+              <li class="menu-item"><span class="menu-item-name">Pollo Asado</span><span class="menu-item-price">$12.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">Fish</span><span class="menu-item-price">$11.50</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="plates" aria-labelledby="group-plates">
+            <div class="menu-group-head"><h2 id="group-plates">Plates</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Machaca</span><span class="menu-item-price">$14.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chorizo</span><span class="menu-item-price">$13.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carnitas</span><span class="menu-item-price">$15.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Pollo Asado</span><span class="menu-item-price">$15.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Fish</span><span class="menu-item-price">$14.95</span></li>
+              <li class="menu-item"><span class="menu-item-name">Carne Asada</span><span class="menu-item-price">$17.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Shrimp Fajita</span><span class="menu-item-price">$17.00</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="combos" aria-labelledby="group-combos">
+            <div class="menu-group-head"><h2 id="group-combos">Combinations</h2><p class="menu-group-note">with rice &amp; beans</p></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">1. One Beef Taco &amp; Enchilada</span><span class="menu-item-price">$13.35</span></li>
+              <li class="menu-item"><span class="menu-item-name">2. One Chile Relleno &amp; One Enchilada</span><span class="menu-item-price">$14.35</span></li>
+              <li class="menu-item"><span class="menu-item-name">3. Two Cheese Enchiladas</span><span class="menu-item-price">$12.85</span></li>
+              <li class="menu-item"><span class="menu-item-name">4. One Taco, One Tostada &amp; One Enchilada</span><span class="menu-item-price">$15.10</span></li>
+              <li class="menu-item"><span class="menu-item-name">5. Two Chicken Enchiladas w/ Sour Cream</span><span class="menu-item-price">$13.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">6. Two Beef Tacos</span><span class="menu-item-price">$13.75</span></li>
+              <li class="menu-item"><span class="menu-item-name">7. Quesadilla</span><span class="menu-item-price">$11.85</span><p class="menu-item-desc">With 2 oz of guacamole and 2 oz of sour cream.</p></li>
+              <li class="menu-item"><span class="menu-item-name">8. Two Rolled Tacos &amp; One Beef Taco</span><span class="menu-item-price">$13.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">9. One Beef Tostada &amp; One Chicken Taco</span><span class="menu-item-price">$14.35</span></li>
+              <li class="menu-item"><span class="menu-item-name">10. Two Beef Enchiladas w/ Sour Cream</span><span class="menu-item-price">$13.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">11. Carne Asada Burrito</span><span class="menu-item-price">$15.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">12. One Carnitas Taco &amp; One Carne Asada Taco</span><span class="menu-item-price">$15.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">13. Two Pollo Asado Tacos</span><span class="menu-item-price">$14.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">14. Two Carne Asada Tacos</span><span class="menu-item-price">$16.60</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="enchiladas-tostadas" aria-labelledby="group-enchiladas">
+            <div class="menu-group-head"><h2 id="group-enchiladas">Enchiladas</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">2 Cheese</span><span class="menu-item-price">$8.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">2 Beef</span><span class="menu-item-price">$8.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">2 Chicken</span><span class="menu-item-price">$8.30</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="enchiladas-tostadas" aria-labelledby="group-tostadas">
+            <div class="menu-group-head"><h2 id="group-tostadas">Tostadas</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Bean</span><span class="menu-item-price">$7.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">Beef</span><span class="menu-item-price">$8.30</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chicken</span><span class="menu-item-price">$8.30</span></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="a-la-carte" aria-labelledby="group-a-la-carte">
+            <div class="menu-group-head"><h2 id="group-a-la-carte">A La Carte</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Chips &amp; Salsa (pico de gallo)</span><span class="menu-item-price">$6.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">French Fries</span><span class="menu-item-price">$6.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Rice or Beans</span><span class="menu-item-price">$6.00</span></li>
+              <li class="menu-item"><span class="menu-item-name">Quesadillas</span><span class="menu-item-price">$7.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chile Relleno</span><span class="menu-item-price">$7.75</span></li>
+              <li class="menu-item"><span class="menu-item-name">Quesadillas Supreme (veggie)</span><span class="menu-item-price">$10.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Meat Quesadillas</span><span class="menu-item-price">$13.65</span></li>
+              <li class="menu-item"><span class="menu-item-name">Chimichanga</span><span class="menu-item-price">$14.25</span></li>
+              <li class="menu-item"><span class="menu-item-name">Pollo Asado Salad</span><span class="menu-item-price">$12.90</span></li>
+              <li class="menu-item"><span class="menu-item-name">Extras</span><span class="menu-item-price">$2.50</span><p class="menu-item-desc">Extra guacamole is $2.65.</p></li>
+              <li class="menu-item"><span class="menu-item-name">Sides</span><span class="menu-item-price">$2.85</span><p class="menu-item-desc">A side of guacamole is $3.35.</p></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="nachos-fries" aria-labelledby="group-nachos-fries">
+            <div class="menu-group-head"><h2 id="group-nachos-fries">Nachos &amp; Fries</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Nachos</span><span class="menu-item-price">$16.50</span><p class="menu-item-desc">With carne asada or pollo asado, guacamole, sour cream, cheese and salsa.</p></li>
+              <li class="menu-item"><span class="menu-item-name">Fries</span><span class="menu-item-price">$16.50</span><p class="menu-item-desc">With carne asada or pollo asado, guacamole, sour cream, cheese and salsa.</p></li>
+            </ul>
+          </section>
+
+          <section class="menu-group" data-category="drinks" aria-labelledby="group-drinks">
+            <div class="menu-group-head"><h2 id="group-drinks">Beverages</h2></div>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="menu-item-name">Soda (small)</span><span class="menu-item-price">$3.60</span></li>
+              <li class="menu-item"><span class="menu-item-name">Soda (medium)</span><span class="menu-item-price">$4.20</span></li>
+              <li class="menu-item"><span class="menu-item-name">Soda (large)</span><span class="menu-item-price">$4.80</span></li>
+              <li class="menu-item"><span class="menu-item-name">Aguas (small)</span><span class="menu-item-price">$3.85</span></li>
+              <li class="menu-item"><span class="menu-item-name">Aguas (medium)</span><span class="menu-item-price">$4.50</span></li>
+              <li class="menu-item"><span class="menu-item-name">Aguas (large)</span><span class="menu-item-price">$4.95</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <div id="no-menu-results" class="empty-state" hidden><span aria-hidden="true">⌕</span><h2>No matches just yet</h2><p>Try another search or choose a different category.</p></div>
+        <div class="menu-bottom-cta"><p>Looking for something for a group?</p><a class="button button-dark" href="catering.html">Explore catering ideas <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">T<span>+</span></span><span class="brand-name">TRUJILLO’S <small>TACO SHOP · CONCEPT</small></span></a><div class="footer-links"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="catering.html">Catering</a><a href="fundraising.html">Fundraising</a><a href="project-overview.html">Project overview</a></div><a class="back-top" href="#main">Back to top ↑</a></div><div class="container footer-bottom"><span>© <span data-year></span> Trujillo’s Taco Shop redesign concept · MIS 481 – Project 2</span><p>This is an academic redesign concept only. It is not the official website of Trujillo’s Taco Shop.</p></div></footer>
+  <script src="js/main.js" defer></script><script src="js/menu.js" defer></script>
+</body>
+</html>
