@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf2">
+  <meta name="description" content="Bring your campus community together and request a fundraising event with Trujillo’s Mexican Food.">
+  <title>Fundraising | Trujillo’s Mexican Food</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #30251d;
+      --muted: #665445;
+      --paper: #f4eddd;
+      --cream: #e8d2a9;
+      --line: #b99b72;
+      --red: #963c2b;
+      --red-dark: #702d22;
+      --gold: #d39a37;
+      --green: #354638;
+      --tile-blue: #426d70;
+      --white: #fff8e9;
+      --content: 1160px;
+      --sans: "Trebuchet MS", "Segoe UI", sans-serif;
+      --display: Rockwell, "Roboto Slab", Georgia, "Times New Roman", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      background-image:
+        radial-gradient(rgb(94 60 32 / 8%) .55px, transparent .9px),
+        repeating-linear-gradient(2deg, transparent 0 7px, rgb(94 60 32 / 2%) 7px 8px);
+      background-size: 17px 19px, auto;
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid #176a8a;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: .75rem;
+      left: .75rem;
+      padding: .65rem 1rem;
+      transform: translateY(-160%);
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: var(--green);
+    }
+
+    .site-header::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 7px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0 8px,
+        var(--paper) 8px 12px,
+        var(--red) 12px 20px,
+        var(--paper) 20px 24px,
+        var(--tile-blue) 24px 32px,
+        var(--paper) 32px 36px
+      );
+      content: "";
+    }
+
+    .header-inner,
+    .content-width {
+      width: min(calc(100% - 3rem), var(--content));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 82px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.08;
+      text-decoration: none;
+      letter-spacing: -.035em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 2px dashed currentColor;
+      border-radius: 47% 52% 49% 45%;
+      font-family: var(--display);
+      font-size: 1.45rem;
+      transform: rotate(-4deg);
+    }
+
+    .brand small {
+      display: block;
+      color: #e9d8b8;
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.1rem, 3vw, 2.4rem);
+    }
+
+    .main-nav a {
+      color: var(--white);
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .07em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      color: #f0bc63;
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: .55rem .8rem;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid #aeb8a9;
+      border-radius: 2px;
+      font-weight: 750;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3.2rem, 7vw, 6.5rem) 0;
+      background: var(--cream);
+      background-image:
+        repeating-linear-gradient(45deg, transparent 0 26px, rgb(66 109 112 / 5%) 26px 27px),
+        repeating-linear-gradient(-45deg, transparent 0 26px, rgb(66 109 112 / 5%) 26px 27px),
+        repeating-linear-gradient(1deg, transparent 0 7px, rgb(102 70 35 / 2%) 7px 8px);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 .85rem;
+      color: var(--red);
+      font-family: "Courier New", monospace;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+
+    h1 {
+      max-width: 10ch;
+      margin-bottom: .35rem;
+      font-size: clamp(3.2rem, 6.8vw, 5.65rem);
+      line-height: .98;
+    }
+
+    .hero-subtitle {
+      max-width: 22ch;
+      margin: 1rem 0 1.15rem;
+      color: var(--red);
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 850;
+      line-height: 1.22;
+    }
+
+    .hero-copy > p:not(.eyebrow, .hero-subtitle) {
+      max-width: 54ch;
+      margin-bottom: 1.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: .78rem 1.3rem;
+      color: var(--white);
+      background: var(--red);
+      border: 2px solid var(--red);
+      border-radius: 2px 5px 3px 4px;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      font-weight: 850;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+      box-shadow: 1px 1px 0 var(--ink);
+      transform: translate(2px, 2px);
+    }
+
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: .68;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      padding: 0 0 1.3rem 1.3rem;
+    }
+
+    .hero-photo-wrap::before {
+      position: absolute;
+      z-index: 0;
+      inset: 1.25rem 1.25rem 0 0;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--red) 0 7px,
+        var(--gold) 7px 14px,
+        var(--tile-blue) 14px 21px,
+        var(--gold) 21px 28px
+      );
+      content: "";
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      max-height: 510px;
+      aspect-ratio: 1.12 / 1;
+      object-fit: cover;
+      object-position: center;
+      border: 8px solid var(--white);
+      box-shadow: 4px 4px 0 var(--ink);
+      filter: sepia(.2) saturate(.92) contrast(1.04);
+      transform: rotate(-1deg);
+    }
+
+    .hero-photo-caption {
+      position: absolute;
+      z-index: 2;
+      right: -1rem;
+      bottom: 2.7rem;
+      max-width: 205px;
+      padding: .85rem 1rem;
+      color: var(--white);
+      background: var(--red);
+      border: 3px double var(--gold);
+      font-family: var(--display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transform: rotate(2deg);
+    }
+
+    .info-section {
+      padding: clamp(4rem, 8vw, 6.7rem) 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 0 2.7rem;
+      text-align: left;
+    }
+
+    .section-heading h2 {
+      margin-bottom: .9rem;
+      font-size: clamp(2.25rem, 4vw, 3.35rem);
+      line-height: 1.08;
+    }
+
+    .section-heading > p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .requirements {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .requirement {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      align-content: start;
+      gap: .9rem;
+      padding: 1.75rem clamp(1rem, 2.5vw, 2rem);
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 4px 4px 0 rgb(56 41 31 / 14%);
+    }
+
+    .requirement + .requirement {
+      border-left: 0;
+    }
+
+    .requirement-icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      color: var(--red);
+      background: #f1dfbd;
+      border: 1px solid var(--tile-blue);
+      border-radius: 4px 8px 5px 7px;
+    }
+
+    .requirement-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .requirement h3 {
+      margin: 0 0 .35rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .requirement p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .earn {
+      display: inline-block;
+      margin-right: .25rem;
+      color: var(--red);
+      font-family: var(--display);
+      font-size: 1.8rem;
+      line-height: .95;
+      white-space: nowrap;
+    }
+
+    .application-section {
+      padding: clamp(4rem, 8vw, 6.5rem) 0;
+      color: var(--white);
+      background-color: var(--green);
+      background-image:
+        repeating-linear-gradient(45deg, transparent 0 30px, rgb(255 248 233 / 4%) 30px 31px),
+        repeating-linear-gradient(-45deg, transparent 0 30px, rgb(255 248 233 / 4%) 30px 31px);
+      border-top: 5px solid var(--gold);
+    }
+
+    .application-intro .eyebrow {
+      color: #f0bc63;
+    }
+
+    .application-intro {
+      max-width: 700px;
+      margin: 0 0 2.2rem;
+      text-align: left;
+    }
+
+    .application-intro h2 {
+      margin-bottom: .7rem;
+      font-size: clamp(2.5rem, 5vw, 3.7rem);
+      line-height: 1.05;
+    }
+
+    .application-intro p:last-child {
+      margin-bottom: 0;
+      color: #eee2cb;
+    }
+
+    .application-form {
+      max-width: 900px;
+      margin-inline: auto;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      color: var(--ink);
+      background: var(--paper);
+      border: 3px solid var(--gold);
+      box-shadow: 7px 7px 0 rgb(20 30 23 / 35%);
+    }
+
+    .form-subsection + .form-subsection {
+      margin-top: 2rem;
+      padding-top: 1.65rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .form-subsection h3 {
+      margin: 0 0 1.2rem;
+      font-family: var(--display);
+      font-size: 1.65rem;
+      letter-spacing: -.025em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 1.25rem;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label,
+    .acknowledgment-label {
+      display: block;
+      margin-bottom: .4rem;
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .required-note {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .field input,
+    .field textarea {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: .68rem .78rem;
+      color: var(--ink);
+      background: #fffaf0;
+      border: 1px solid #ad9470;
+      border-radius: 1px;
+    }
+
+    .field textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #766d64;
+      opacity: 1;
+    }
+
+    .field input[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] {
+      border-color: #b3261e;
+    }
+
+    .field-help {
+      display: block;
+      margin-top: .38rem;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .field-error {
+      display: block;
+      min-height: 0;
+      margin-top: .3rem;
+      color: #a51f18;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .acknowledgment {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      align-items: start;
+      gap: .75rem;
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .acknowledgment input {
+      width: 20px;
+      height: 20px;
+      margin: .15rem 0 0;
+      accent-color: var(--red);
+    }
+
+    .acknowledgment-label {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .submit-button {
+      min-width: min(100%, 300px);
+      min-height: 54px;
+      font-size: .98rem;
+    }
+
+    .form-status {
+      margin: 1.1rem 0 0;
+      padding: .8rem 1rem;
+      color: var(--ink);
+      background: #f1dfbd;
+      border-left: 4px solid var(--red);
+      font-size: .94rem;
+      font-weight: 650;
+    }
+
+    .form-status:empty {
+      display: none;
+    }
+
+    .application-note {
+      max-width: 72ch;
+      margin: 1.2rem auto 0;
+      color: var(--muted);
+      font-size: .86rem;
+      text-align: center;
+    }
+
+    .site-footer {
+      padding: 2rem 0;
+      color: #f8f2e9;
+      background: #282a23;
+      border-top: 5px solid var(--red);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      margin: 0;
+      font-weight: 850;
+    }
+
+    .footer-disclaimer {
+      max-width: 72ch;
+      margin: 0;
+      color: #ded3c7;
+      font-size: .8rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+        gap: 2rem;
+      }
+
+      .requirement {
+        grid-template-columns: 1fr;
+      }
+
+      .requirement-icon {
+        margin-bottom: .15rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 1rem;
+      }
+
+      .header-inner,
+      .content-width {
+        width: min(calc(100% - 2rem), var(--content));
+      }
+
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: .5rem 1rem 1rem;
+        background: var(--green);
+        border-bottom: 5px solid var(--gold);
+      }
+
+      .main-nav.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-nav a {
+        padding: .75rem .25rem;
+        border-bottom: 1px solid rgb(255 248 233 / 18%);
+      }
+
+      .main-nav a:last-child {
+        border-bottom: 0;
+      }
+
+      .hero {
+        padding: 3.1rem 0 2.5rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+
+      h1 {
+        max-width: 12ch;
+        font-size: clamp(3.1rem, 15vw, 4.4rem);
+      }
+
+      .hero-photo-wrap {
+        width: calc(100% - .8rem);
+        margin-left: .3rem;
+      }
+
+      .hero-photo {
+        max-height: 390px;
+        aspect-ratio: 1.14 / 1;
+      }
+
+      .hero-photo-caption {
+        right: -1rem;
+        bottom: 2rem;
+        max-width: 175px;
+        font-size: 1rem;
+      }
+
+      .info-section {
+        padding: 3.6rem 0;
+      }
+
+      .section-heading {
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+
+      .requirements {
+        grid-template-columns: 1fr;
+      }
+
+      .requirement {
+        grid-template-columns: 48px 1fr;
+        padding: 1.3rem .25rem;
+      }
+
+      .requirement + .requirement {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .application-section {
+        padding: 3.7rem 0;
+      }
+
+      .application-intro {
+        text-align: left;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .field-full {
+        grid-column: auto;
+      }
+
+      .submit-row {
+        align-items: stretch;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Trujillo’s Mexican Food home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>Trujillo’s<small>Mexican Food</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="catering.html">Catering</a>
+        <a href="fundraising.html" aria-current="page">Fundraising</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner content-width">
+        <div class="hero-copy">
+          <p class="eyebrow">BUENA COMIDA. BUENAS CAUSAS.</p>
+          <h1 id="hero-title">Fundraise With Us!</h1>
+          <p class="hero-subtitle">Gather around the table. Give back together.</p>
+          <p>Bring your campus group together over tacos, good conversation, and a cause close to your heart. Share a meal, invite your community, and raise money for the work that matters to you.</p>
+          <a class="button" href="#application">Host a Fundraiser</a>
+        </div>
+        <div class="hero-photo-wrap">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+            alt="Fresh tacos with colorful toppings arranged on a serving board"
+            fetchpriority="high"
+          >
+          <span class="hero-photo-caption" aria-hidden="true">¡Buen provecho! Let’s gather.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" aria-labelledby="fundraising-info-title">
+      <div class="content-width">
+        <div class="section-heading">
+          <p class="eyebrow">SABOR Y COMUNIDAD • FLAVOR &amp; COMMUNITY</p>
+          <h2 id="fundraising-info-title">A shared meal goes a long way.</h2>
+          <p>Bring your campus organization together for a meal at Trujillo’s and request a fundraiser below. Student clubs, sports teams, philanthropies, and campus groups can send a request for review.</p>
+        </div>
+        <div class="requirements">
+          <article class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M17 7.5c0-1.4-1.8-2.5-4-2.5S9 6.1 9 7.5 10.8 10 13 10s4 1.1 4 2.5-1.8 2.5-4 2.5-4-1.1-4-2.5"/>
+                <path d="M5 4h14v16H5z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Earn Up to <span class="earn">20%</span></h3>
+              <p>Your organization can earn up to 20% of Trujillo’s sales through your fundraising event.</p>
+            </div>
+          </article>
+          <article class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="5" width="17" height="16" rx="1"/>
+                <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16.5h3"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Plan Ahead</h3>
+              <p>Fundraising events must be requested at least two weeks in advance.</p>
+            </div>
+          </article>
+          <article class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/>
+                <path d="M14.5 3.5v5h5M8 12h8M8 15.5h8"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Have Your W-9 Ready</h3>
+              <p>An organization W-9 form is required to receive your donation check.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="application-section" id="application" aria-labelledby="application-title">
+      <div class="content-width">
+        <div class="application-intro">
+          <p class="eyebrow">JUNTOS A LA MESA • TOGETHER AT THE TABLE</p>
+          <h2 id="application-title">Let’s set the table.</h2>
+          <p>Tell us about your group and preferred date. Our team will review your request and contact you regarding approval and next steps.</p>
+        </div>
+
+        <form class="application-form" id="fundraising-form" novalidate>
+          <section class="form-subsection" aria-labelledby="event-information-title">
+            <h3 id="event-information-title">Event Information</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="event-date">Requested Event Date <span aria-hidden="true">*</span></label>
+                <input id="event-date" name="eventDate" type="date" required data-validate aria-describedby="date-help eventDate-error">
+                <small class="field-help" id="date-help">Please request your event at least two weeks in advance.</small>
+                <span class="field-error" id="eventDate-error"></span>
+              </div>
+              <div class="field">
+                <label for="attendees">Estimated Number of Attendees <span aria-hidden="true">*</span></label>
+                <input id="attendees" name="attendees" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 50" required data-validate aria-describedby="attendees-error">
+                <span class="field-error" id="attendees-error"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-subsection" aria-labelledby="contact-information-title">
+            <h3 id="contact-information-title">Contact Information</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="first-name">First Name <span aria-hidden="true">*</span></label>
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required data-validate aria-describedby="firstName-error">
+                <span class="field-error" id="firstName-error"></span>
+              </div>
+              <div class="field">
+                <label for="last-name">Last Name <span aria-hidden="true">*</span></label>
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required data-validate aria-describedby="lastName-error">
+                <span class="field-error" id="lastName-error"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required data-validate aria-describedby="email-error">
+                <span class="field-error" id="email-error"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required data-validate aria-describedby="phone-error">
+                <span class="field-error" id="phone-error"></span>
+              </div>
+              <div class="field field-full">
+                <label for="organization">Organization Name <span aria-hidden="true">*</span></label>
+                <input id="organization" name="organization" type="text" autocomplete="organization" required data-validate aria-describedby="organization-error">
+                <span class="field-error" id="organization-error"></span>
+              </div>
+              <div class="field field-full">
+                <label for="organization-details">Tell Us About Your Organization</label>
+                <textarea id="organization-details" name="organizationDetails" placeholder="Tell us a little about your organization and what you’re fundraising for."></textarea>
+              </div>
+            </div>
+          </section>
+
+          <div class="acknowledgment">
+            <input id="acknowledgment" name="acknowledgment" type="checkbox" required data-validate aria-describedby="acknowledgment-error">
+            <div>
+              <label class="acknowledgment-label" for="acknowledgment">I understand that fundraising events must be requested at least two weeks in advance, that a W-9 form is required to receive a donation check, and that all fundraising requests are subject to approval. <span aria-hidden="true">*</span></label>
+              <span class="field-error" id="acknowledgment-error"></span>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button class="button submit-button" id="submit-button" type="submit">Submit Fundraising Request</button>
+          </div>
+          <p class="form-status" id="form-status" role="alert" aria-live="assertive"></p>
+        </form>
+        <p class="application-note">Submitting an application does not automatically approve or confirm an event. Requests are subject to review.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner content-width">
+      <p class="footer-brand">Trujillo’s Mexican Food</p>
+      <p class="footer-disclaimer">Academic redesign concept. This site is not the official website of Trujillo’s Taco Shop and is not affiliated with or endorsed by the business. Fundraising details are a proposal and should be confirmed before public use.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#fundraising-form");
+    const submitButton = document.querySelector("#submit-button");
+    const formStatus = document.querySelector("#form-status");
+    const dateInput = document.querySelector("#event-date");
+    const navigationButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+    let isSubmitting = false;
+
+    function localDateAfterDays(days) {
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() + days);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function updateDateMinimum() {
+      dateInput.min = localDateAfterDays(14);
+    }
+
+    updateDateMinimum();
+
+    function validateField(field) {
+      const error = document.querySelector(`#${field.name}-error`);
+      let message = "";
+      const value = field.type === "checkbox" ? field.checked : field.value.trim();
+
+      if (field.required && !value) {
+        message = field.type === "checkbox" ? "Please acknowledge this requirement." : "This field is required.";
+      } else if (field.name === "eventDate" && field.value < dateInput.min) {
+        message = "Choose a date at least two weeks from today.";
+      } else if (field.name === "attendees" && (!/^[1-9]\d*$/.test(field.value) || !Number.isSafeInteger(Number(field.value)))) {
+        message = "Enter a positive whole number of attendees.";
+      } else if (field.name === "email" && !field.validity.valid) {
+        message = "Enter a valid email address.";
+      } else if (field.name === "phone") {
+        const digitCount = (field.value.match(/\d/g) || []).length;
+        if (!/^\+?[\d\s().-]+$/.test(field.value) || digitCount < 7 || digitCount > 15) {
+          message = "Enter a valid phone number with 7 to 15 digits.";
+        }
+      }
+
+      field.setAttribute("aria-invalid", String(Boolean(message)));
+      error.textContent = message;
+      return !message;
+    }
+
+    function validateForm() {
+      updateDateMinimum();
+      const fields = [...form.querySelectorAll("[data-validate]")];
+      const results = fields.map(validateField);
+      const firstInvalid = fields[results.indexOf(false)];
+      if (firstInvalid) firstInvalid.focus();
+      return results.every(Boolean);
+    }
+
+    form.querySelectorAll("[data-validate]").forEach((field) => {
+      const eventName = field.type === "checkbox" || field.type === "date" ? "change" : "input";
+      field.addEventListener(eventName, () => {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field);
+        formStatus.textContent = "";
+      });
+      field.addEventListener("blur", () => {
+        if (field.value || field.type === "checkbox") validateField(field);
+      });
+    });
+
+    class SubmissionUnavailableError extends Error {}
+
+    async function submitFundraisingRequest(_request) {
+      // Connect an email service or API here before enabling real submissions.
+      throw new SubmissionUnavailableError("No fundraising submission service is configured.");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting || !validateForm()) return;
+
+      isSubmitting = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting…";
+      formStatus.textContent = "";
+
+      try {
+        const request = Object.fromEntries(new FormData(form).entries());
+        await submitFundraisingRequest(request);
+        formStatus.textContent = "Thanks for your fundraising request! Our team will review your application and reach out regarding next steps. We look forward to fundraising with you!";
+        formStatus.setAttribute("role", "status");
+        form.reset();
+        updateDateMinimum();
+      } catch (error) {
+        formStatus.setAttribute("role", "alert");
+        if (error instanceof SubmissionUnavailableError) {
+          formStatus.textContent = "Your request has not been sent. This demonstration form is not connected to a submission service yet. Your information is still here.";
+        } else {
+          console.error("Fundraising request submission failed.", error);
+          formStatus.textContent = "We couldn’t send your request because of a technical issue. Your information is still here.";
+        }
+      } finally {
+        isSubmitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Fundraising Request";
+      }
+    });
+
+    navigationButton.addEventListener("click", () => {
+      const isExpanded = navigationButton.getAttribute("aria-expanded") === "true";
+      navigationButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        navigationButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navigation.classList.contains("is-open")) {
+        navigationButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+        navigationButton.focus();
+      }
+    });
+  </script>
+</body>
+</html>
