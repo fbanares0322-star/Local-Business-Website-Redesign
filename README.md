@@ -5,7 +5,7 @@
 This is an academic redesign concept. It is not the official website of Trujillo’s Taco Shop and is not affiliated with or endorsed by the business.
 
 - **Original business website:** [trujillosts.com](https://trujillosts.com/) (catering page: [trujillosts.com/catering](https://trujillosts.com/catering/))
-- **Live redesign (Netlify):** _add the Netlify URL here_
+- **Live redesign (Netlify):** [trujillosredesign.netlify.app](https://trujillosredesign.netlify.app/)
 - **Repository:** [github.com/fbanares0322-star/Local-Business-Website-Redesign](https://github.com/fbanares0322-star/Local-Business-Website-Redesign)
 
 ## Project description
