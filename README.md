@@ -3,7 +3,7 @@
 **MIS 481 – Project 2**  
 This is an academic redesign concept. It is not the official website of Trujillo’s Taco Shop and is not affiliated with or endorsed by the business.
 
-**Existing business website:** [https://trujillosts.com/catering/](https://trujillosts.com/catering/)
+**Existing business website:** [https://trujillosts.com/catering/](https://trujillosts.com/)
 
 ## Project description
 
@@ -94,9 +94,11 @@ This is a static site: there is no backend, database, build command, or environm
 
 Replace these placeholders with team names and completed work:
 
-- **[Team member 1]** — [pages/features completed]
-- **[Team member 2]** — [pages/features completed]
-- **[Team member 3]** — [pages/features completed]
+- **Foster** — home
+- **Will** — menu
+- **Franz** - catering
+- **Lizzie** — fundraising
+- **Isidro** - project overview
 
 ## Testing checklist
 
