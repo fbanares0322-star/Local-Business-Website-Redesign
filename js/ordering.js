@@ -402,7 +402,6 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
 
     confirmation.innerHTML = `
-      <span class="order-confirmation-mark" aria-hidden="true">✳</span>
       <h3>Demo order complete!</h3>
       <p>This was a demo, so <strong>no order was placed, nothing was charged, and nothing was sent to Trujillo’s.</strong> Here’s what your order would have looked like:</p>
       <dl class="order-confirmation-details">

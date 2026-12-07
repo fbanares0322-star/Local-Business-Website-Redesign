@@ -121,7 +121,6 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
 .student-cta h2 { margin: 0 0 15px; }
 .student-cta-inner > div:first-child > p:not(.eyebrow) { max-width: 520px; margin: 0; color: rgba(255,255,255,.78); }
 .student-actions { display: flex; flex-direction: column; align-items: stretch; gap: 11px; min-width: 220px; z-index: 1; }
-.sunburst { position: absolute; right: 180px; top: -75px; font-size: 270px; color: rgba(255,255,255,.055); line-height: 1; }
 .contact-section { padding: 86px 0; }
 .contact-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; }
 .contact-layout h2 { margin-bottom: 13px; }
@@ -372,7 +371,6 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
   .student-cta-inner { align-items: flex-start; flex-direction: column; gap: 27px; }
   .student-actions { width: 100%; min-width: 0; flex-direction: row; flex-wrap: wrap; }
   .student-actions .button { flex: 1 1 180px; }
-  .sunburst { right: -25px; top: 120px; font-size: 160px; }
   .contact-layout { grid-template-columns: 1fr; gap: 25px; }
   .contact-details { gap: 16px; }
   .page-hero { min-height: 390px; }
