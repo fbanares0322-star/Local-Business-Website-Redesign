@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Online &amp; Catering | Trujillo’s Taco Shop Redesign Concept</title>
+  <meta name="description" content="A class-project demo of online ordering and catering for Trujillo’s Taco Shop: browse burritos, rolled tacos, catering trays and drinks, build an order, and try a demo checkout. Not affiliated with the restaurant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- style.css = the whole site's shared styles; ordering.css = styles for this page only -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ordering.css">
+</head>
+<body class="order-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== NAV BAR (same on every page; links to the other 4 pages) ===== -->
+  <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="Trujillo's Taco Shop home"><span class="brand-mark" aria-hidden="true">T<span>+</span></span><span class="brand-name">TRUJILLO’S <small>TACO SHOP · CONCEPT</small></span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="menu.html">Menu</a><a class="active" href="catering.html" aria-current="page">Catering</a><a href="fundraising.html">Fundraising</a><a class="nav-project" href="project-overview.html">Project overview</a></nav></div></header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="page-hero catering-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow-light">ORDER AHEAD · CATERING</p>
+        <h1>Skip the line.<br><em>Feed the crew.</em></h1>
+        <p>Build a pickup order or plan catering for your next event, using items and prices from Trujillo’s own menus.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#order">Start your order <span aria-hidden="true">↓</span></a>
+          <!-- data-show-category: ordering.js switches the menu to this category when clicked -->
+          <a class="button button-outline-light" href="#order" data-show-category="catering">See catering trays</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 1: MENU + CART ===== -->
+    <section class="section order-section" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <p class="notice notice-warm order-notice"><strong>Class project demo.</strong> You can build an order and try the checkout, but no order is placed, nothing is charged, and nothing is sent to Trujillo’s. Items and prices come from Trujillo’s 2025 SDSU and catering menus and may have changed.</p>
+
+        <div class="order-layout">
+          <!-- Left column: search, category filters and menu items -->
+          <div class="order-menu">
+            <p class="eyebrow">STEP 1 · PICK YOUR FOOD</p>
+            <h2 id="order-title">What are you <em>craving?</em></h2>
+
+            <div class="menu-controls">
+              <label class="search-wrap">
+                <span class="sr-only">Search the menu</span>
+                <span aria-hidden="true" class="search-icon">⌕</span>
+                <input id="order-search" type="search" placeholder="Search burritos, trays, drinks..." autocomplete="off">
+              </label>
+              <!-- Each button's data-category must match a "category" in the menu list in ordering.js -->
+              <div class="filter-list" role="group" aria-label="Filter menu by category">
+                <button class="filter-button active" type="button" data-category="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-category="burritos" aria-pressed="false">Burritos</button>
+                <button class="filter-button" type="button" data-category="rolled-tacos" aria-pressed="false">Rolled Tacos</button>
+                <button class="filter-button" type="button" data-category="catering" aria-pressed="false">Catering Trays</button>
+                <button class="filter-button" type="button" data-category="drinks" aria-pressed="false">Drinks</button>
+              </div>
+            </div>
+
+            <p class="results-count" id="order-results" aria-live="polite"></p>
+            <!-- ordering.js fills this grid with menu cards -->
+            <div class="order-grid" id="order-grid"></div>
+            <div class="empty-state" id="order-empty" hidden>
+              <span aria-hidden="true">⌕</span>
+              <h3>No matches just yet</h3>
+              <p>Try another search or a different category.</p>
+              <button class="button button-dark order-reset" type="button" id="order-reset">Show the whole menu</button>
+            </div>
+          </div>
+
+          <!-- Right column: the cart and its calculator -->
+          <aside class="order-cart" id="cart" aria-labelledby="cart-title">
+            <div class="order-cart-head">
+              <h2 id="cart-title" tabindex="-1">Your order</h2>
+              <span class="order-cart-count" data-item-count>0 items</span>
+            </div>
+            <p class="order-cart-empty" id="cart-empty">Your order is empty. Add something tasty from the menu.</p>
+            <ul class="order-cart-list" id="cart-list"></ul>
+            <!-- Every element with data-subtotal / data-tax / data-total is updated by ordering.js -->
+            <dl class="order-totals">
+              <div><dt>Subtotal</dt><dd data-subtotal>$0.00</dd></div>
+              <div><dt data-tax-label>Tax</dt><dd data-tax>$0.00</dd></div>
+              <div class="order-total-row"><dt>Total</dt><dd data-total>$0.00</dd></div>
+            </dl>
+            <a class="button button-primary order-checkout-link" href="#checkout">Go to checkout <span aria-hidden="true">↓</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2: CHECKOUT ===== -->
+    <section class="section checkout-section" id="checkout" aria-labelledby="checkout-title">
+      <div class="container checkout-layout">
+        <div class="checkout-main">
+          <p class="eyebrow">STEP 2 · CHECKOUT</p>
+          <h2 id="checkout-title">Pickup or <em>catering?</em></h2>
+
+          <form class="inquiry-form checkout-form" id="checkout-form" novalidate>
+            <!-- Pickup / catering toggle (two radio buttons styled as big buttons) -->
+            <fieldset class="order-type">
+              <legend>How are you getting your food?</legend>
+              <label class="order-type-option">
+                <input type="radio" name="orderType" value="pickup" checked>
+                <span><strong>Pickup</strong><small>Grab it at the shop</small></span>
+              </label>
+              <label class="order-type-option">
+                <input type="radio" name="orderType" value="catering">
+                <span><strong>Catering event</strong><small>Food for a group or event</small></span>
+              </label>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="checkout-name">Full name</label>
+                <input id="checkout-name" name="name" type="text" autocomplete="off" placeholder="Your name">
+                <small class="field-error"></small>
+              </div>
+              <div class="field">
+                <label for="checkout-phone">Phone number</label>
+                <input id="checkout-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(619) 555-0123">
+                <small class="field-error"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="checkout-email">Email</label>
+              <input id="checkout-email" name="email" type="email" autocomplete="off" placeholder="you@example.com">
+              <small class="field-error"></small>
+            </div>
+
+            <!-- Only shown when "Catering event" is picked -->
+            <div class="catering-fields" id="catering-fields" hidden>
+              <p class="catering-fields-title">Event details</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="event-date">Event date</label>
+                  <input id="event-date" name="eventDate" type="date" disabled>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="event-guests">Number of people</label>
+                  <input id="event-guests" name="guests" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 40" disabled>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="checkout-notes">Special requests <span>(optional)</span></label>
+              <textarea id="checkout-notes" name="notes" rows="3" maxlength="500" placeholder="Anything we should know? Please use made-up details for this demo."></textarea>
+            </div>
+
+            <button class="button button-primary form-submit" type="submit">Place demo order <span aria-hidden="true">↗</span></button>
+            <p class="form-status" id="checkout-status" role="status" aria-live="polite"></p>
+            <p class="form-privacy">Demo checkout: please use made-up details. Nothing is sent, saved or charged.</p>
+          </form>
+
+          <!-- Shown after a valid demo checkout (filled in by ordering.js) -->
+          <div class="order-confirmation" id="order-confirmation" tabindex="-1" hidden></div>
+        </div>
+
+        <!-- Order summary beside the form -->
+        <aside class="checkout-summary" aria-labelledby="summary-title">
+          <h3 id="summary-title">Order summary</h3>
+          <p class="checkout-summary-count" data-item-count>0 items</p>
+          <dl class="order-totals">
+            <div><dt>Subtotal</dt><dd data-subtotal>$0.00</dd></div>
+            <div><dt data-tax-label>Tax</dt><dd data-tax>$0.00</dd></div>
+            <div class="order-total-row"><dt>Total</dt><dd data-total>$0.00</dd></div>
+          </dl>
+          <a class="text-link" href="#order" id="edit-order-link">Add or change items <span aria-hidden="true">↑</span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Phone-only bar that jumps to the cart (shown by ordering.js once the cart has items) -->
+  <div class="order-bar" id="order-bar" hidden>
+    <a href="#cart"><span>View order (<span data-item-count>0 items</span>)</span> <strong data-total>$0.00</strong></a>
+  </div>
+
+  <!-- ===== FOOTER with the academic-project disclaimer ===== -->
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">T<span>+</span></span><span class="brand-name">TRUJILLO’S <small>TACO SHOP · CONCEPT</small></span></a><div class="footer-links"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="catering.html">Catering</a><a href="fundraising.html">Fundraising</a><a href="project-overview.html">Project overview</a></div><a class="back-top" href="#main">Back to top ↑</a></div><div class="container footer-bottom"><span>© <span data-year></span> Trujillo’s Taco Shop redesign concept · MIS 481 – Project 2</span><p>This is an academic redesign concept only. It is not the official website of Trujillo’s Taco Shop and is not affiliated with or endorsed by the restaurant. Online ordering on this page is a demo: no orders are placed or paid for.</p></div></footer>
+
+  <script src="js/main.js" defer></script><script src="js/ordering.js" defer></script>
+</body>
+</html>
